@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useMiniKit } from '@coinbase/minikit';
+import { useOnchainKit } from '@coinbase/onchainkit';
 import { AppShell } from '@/components/AppShell';
 import { PoolCard } from '@/components/PoolCard';
 import { SyndicateCard } from '@/components/SyndicateCard';
@@ -11,7 +11,7 @@ import { generateMockData } from '@/lib/utils';
 import { Pool, Syndicate } from '@/lib/types';
 
 export default function HomePage() {
-  const { context } = useMiniKit();
+  // const { context } = useMiniKit(); // TODO: Fix MiniKit context access
   const [pools, setPools] = useState<Pool[]>([]);
   const [syndicates, setSyndicates] = useState<Syndicate[]>([]);
   const [userBalance] = useState(12500);
@@ -64,11 +64,12 @@ export default function HomePage() {
           <p className="text-textSecondary">
             Fair Draws, Private Bets. Connect your community on-chain.
           </p>
-          {context?.user?.displayName && (
+          {/* TODO: Add user greeting when MiniKit context is available */}
+          {/* {context?.user?.displayName && (
             <p className="text-sm text-accent">
               Hello, {context.user.displayName}!
             </p>
-          )}
+          )} */}
         </div>
 
         {/* Token Balance */}
